@@ -7,6 +7,7 @@
 ## 目录结构
 
 ```
+├── .git/
 ├── .gitignore
 ├── check_env.py
 ├── data/
