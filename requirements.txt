@@ -1,0 +1,8 @@
+# 安装顺序：
+#   1) 先装 torch（按显卡选版本，没有 N 卡用 cpu）
+#      pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+#   2) 再装本项目依赖
+ultralytics>=8.2
+opencv-python>=4.8
+pandas>=2.0
+openpyxl>=3.1

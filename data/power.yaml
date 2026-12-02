@@ -1,0 +1,29 @@
+# 输电线路缺陷检测 —— 数据集配置模板
+#
+# 目录结构（YOLO 格式）：
+#   datasets/power/
+#   ├── images/train/   1.jpg 2.jpg ...
+#   ├── images/val/     3.jpg 4.jpg ...
+#   ├── labels/train/   1.txt 2.txt ...   （与图片同名）
+#   └── labels/val/     3.txt 4.txt ...
+#
+# 标签文件每行：`类别id  cx  cy  w  h`
+#   - 坐标是归一化后的（除以图片宽高），取值 0~1
+#   - 例如：0 0.512345 0.401234 0.080000 0.120000
+#
+# 注意：本文件里的 path 是相对「项目根目录」的写法，
+# scripts/train.py 会自动把它转成绝对路径再交给 ultralytics。
+#
+# 可选：再加 test 一行，用于最终测试集
+#   test: images/test
+
+path: datasets/power
+train: images/train
+val: images/val
+
+# 类别必须从 0 开始连续编号，顺序要和标注时一致
+# 英文 / 拼音命名，避免 OpenCV 画框时中文显示成 ???
+names:
+  0: insulator_broken   # 绝缘子破损 / 自爆
+  1: damper_slip        # 防震锤滑移
+  2: bird_nest          # 鸟巢 / 异物
